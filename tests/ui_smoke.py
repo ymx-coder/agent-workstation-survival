@@ -150,6 +150,16 @@ def main():
         check('score fab remains onscreen after portrait resize',phone.locator('#v179Fab').evaluate("(n)=>{let r=n.getBoundingClientRect();return r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight}"))
         # Count synthetic events without causing a real runtime failure.
         check('ordinary error accounting',page.evaluate("(()=>{let start=window.__v180Err;window.dispatchEvent(new ErrorEvent('error',{message:'test event'}));window.dispatchEvent(new Event('unhandledrejection'));return window.__v180Err===start+2})()"))
+        # Ecology is an ordinary view, and "go to evaluation" must only navigate/focus.
+        for vp,label in [(page,'desktop'),(phone,'phone')]:
+            for i in range(3):
+                vp.keyboard.press('Alt+w')
+                check('ecology view selected '+label+' '+str(i),vp.evaluate("document.querySelector('#v179Tabs [aria-selected=true]').id==='v181TabBtn' && document.getElementById('v179Body').getAttribute('aria-labelledby')==='v181TabBtn'"))
+                vp.keyboard.press('Escape')
+                vp.keyboard.press('Alt+s')
+                check('ecology survives close and reopen '+label+' '+str(i),vp.evaluate("document.querySelector('#v179Tabs [aria-selected=true]').id==='v181TabBtn' && !!document.getElementById('v181GoRun')"))
+                vp.locator('#v181GoRun').click()
+                check('ecology go to desk synchronizes close state '+label+' '+str(i),vp.evaluate("document.getElementById('v179Panel').hasAttribute('hidden') && document.getElementById('v179Fab').getAttribute('aria-expanded')==='false' && document.activeElement.id==='runBtn'"))
         mobile.close()
         # Isolated tutorial geometry and overlay hit-testing, no gameplay actions.
         for width,height,touch in [(1280,900,False),(390,844,True),(320,568,True),(844,390,False),(1024,720,False)]:
