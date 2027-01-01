@@ -1,0 +1,40 @@
+name: unpack
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack source
+        run: |
+          set -e
+          test -f agent-workstation-survival.zip
+          mkdir -p /tmp/unpack
+          unzip -q agent-workstation-survival.zip -d /tmp/unpack
+          rm -rf /tmp/unpack/__MACOSX
+          entries=$(find /tmp/unpack -mindepth 1 -maxdepth 1 | wc -l)
+          first=$(find /tmp/unpack -mindepth 1 -maxdepth 1 | head -n 1)
+          if [ "$entries" -eq 1 ] && [ -d "$first" ]; then src="$first"; else src=/tmp/unpack; fi
+          echo "source root: $src"
+          echo "file count:"
+          find "$src" -type f | wc -l
+          find "$src" -type f | head -n 100
+          echo "audio files in source:"
+          find "$src" -type f \( -iname '*.mp3' -o -iname '*.wav' -o -iname '*.ogg' -o -iname '*.m4a' -o -iname '*.flac' -o -iname '*.aac' \) -print || true
+          rm -rf "$src/.git"
+          cp -a "$src"/. .
+          rm -f agent-workstation-survival.zip .github/workflows/unpack.yml
+          find . -path ./.git -prune -o -type f \( -iname '*bgm*' -o -iname '*music*' -o -name '*夜与青*' -o -name '*青花瓷*' \) -print -delete
+          rmdir .github/workflows .github 2>/dev/null || true
+          readme=README.md
+          if [ ! -f "$readme" ] && [ -f README ]; then readme=README; fi
+          if [ ! -f "$readme" ]; then printf '# Agent工位生存记\n\nAgent工位生存记 - 千问Go小应用大赛作品\n' > "$readme"; fi
+          if ! grep -q '夜与青' "$readme"; then printf '\n## 测试背景音乐\n\n《夜与青》（仅注明歌名，未上传音乐文件）\n' >> "$readme"; fi
+          git config user.name "ymx-coder"
+          git config user.email "ymx-coder@users.noreply.github.com"
+          git add -f -A
+          git status --short | head -n 100
+          git commit -m "open source v18.2"
+          git push
