@@ -7588,8 +7588,13 @@ function setSoftDisabled(btn, off, reason){
   if(!btn) return;
   btn.classList.toggle("is-disabled", !!off);
   btn.setAttribute("aria-disabled", off ? "true" : "false");
-  if(off && reason) btn.setAttribute("title", reason);
-  else if(!off && reason) btn.setAttribute("title", reason);
+  if(reason){
+    btn.setAttribute("title", reason);
+    btn.__softDisabledTitle = reason;
+  }else if(btn.__softDisabledTitle){
+    if(btn.getAttribute("title") === btn.__softDisabledTitle) btn.removeAttribute("title");
+    delete btn.__softDisabledTitle;
+  }
 }
 
 function showToast(m){
@@ -36972,6 +36977,41 @@ function flipSwitch(key, ev){
 
 // 统一叠加层互斥协调器（欢迎弹窗 / 百科手册 / 新手高亮引导 / 赏景模式绝不层叠打架）
 var __confirmState = null;
+var modalReturnFocus = null;
+function activeModal(){ return document.querySelector(".modal-mask.show"); }
+function modalTabStops(modal){
+  return Array.from(modal.querySelectorAll("button, input, select, textarea, a[href], [tabindex], [contenteditable=true]")).filter(function(n){
+    return !n.disabled && n.tabIndex >= 0 && n.getClientRects().length > 0 && getComputedStyle(n).visibility !== "hidden";
+  });
+}
+function focusModal(modal, preferred){
+  if(!modal) return;
+  if(!modalReturnFocus) modalReturnFocus = document.activeElement;
+  var target = preferred || modalTabStops(modal)[0] || modal;
+  if(target === modal) modal.tabIndex = -1;
+  target.focus();
+}
+function restoreModalFocus(){
+  if(activeModal()) return;
+  var previous = modalReturnFocus;
+  modalReturnFocus = null;
+  if(previous && previous.isConnected && previous.getClientRects().length) previous.focus();
+}
+function isEditableShortcutTarget(n){
+  var t = n && n.tagName ? n.tagName.toLowerCase() : "";
+  return t === "input" || t === "textarea" || t === "select" || !!(n && n.isContentEditable);
+}
+document.addEventListener("keydown", function(e){
+  var modal = activeModal();
+  if(!modal || e.key !== "Tab") return;
+  var stops = modalTabStops(modal);
+  var i = stops.indexOf(document.activeElement);
+  if(!stops.length || i < 0 || (e.shiftKey ? i === 0 : i === stops.length - 1)){
+    e.preventDefault();
+    if(stops.length) stops[e.shiftKey ? stops.length - 1 : 0].focus();
+    else focusModal(modal);
+  }
+}, true);
 
 function openConfirmModal(opts, ev){
   ensureOverlayExclusivity("confirm");
@@ -37005,6 +37045,7 @@ function openConfirmModal(opts, ev){
     setSoftDisabled(okBtn, !!__confirmState.requireAck, __confirmState.requireAck ? "请先勾选上方确认框" : "");
   }
   if(el("confirmModal")) el("confirmModal").classList.add("show");
+  focusModal(el("confirmModal"), el("confirmCancelBtn"));
   playSfx("modal_open", ev);
 }
 
@@ -37012,6 +37053,7 @@ function closeConfirmModal(ev, silent){
   var m = el("confirmModal");
   if(m) m.classList.remove("show");
   __confirmState = null;
+  restoreModalFocus();
   if(!silent) playSfx("modal_close", ev);
 }
 
@@ -37019,6 +37061,7 @@ function ensureOverlayExclusivity(entering){
   if(entering !== "confirm" && el("confirmModal")){ el("confirmModal").classList.remove("show"); __confirmState = null; }
   if(entering !== "welcome" && el("welcomeModal")) el("welcomeModal").classList.remove("show");
   if(entering !== "guidebook" && el("guidebookModal")) el("guidebookModal").classList.remove("show");
+  if(entering !== "confirm" && entering !== "welcome" && entering !== "guidebook") restoreModalFocus();
   if(entering !== "tour" && tourIdx >= 0) stopTour(true, null, false);
   if(entering !== "scenic" && document.body.classList.contains("is-scenic")){
     document.documentElement.classList.remove("is-scenic-lock"); document.body.classList.remove("is-scenic");
@@ -37033,6 +37076,7 @@ function openGuidebook(tabKey, ev){
   ensureOverlayExclusivity("guidebook");
   el("guidebookModal").classList.add("show");
   switchGuideTab(tabKey || "start");
+  focusModal(el("guidebookModal"), el("guidebookCloseX"));
   playSfx("modal_open", ev);
 }
 function switchGuideTab(tabKey){
@@ -37284,6 +37328,7 @@ function startTour(ev){
 function dismissWelcome(ev){
   markOnboarded();
   el("welcomeModal").classList.remove("show");
+  restoreModalFocus();
   playSfx("modal_close", ev);
   showToast("已直接进入！随时可点顶部「玩法与排错」看教程或排错");
 }
@@ -37503,7 +37548,7 @@ window.addEventListener("scroll", function(){
 
 // 6. 全局快捷键：1-4 切页、S 赏景、Esc 关闭弹窗或退出教程
 window.addEventListener("keydown", function(e){
-  var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+  if(e.defaultPrevented || e.isComposing) return;
   if(e.key === "Escape"){
     if(el("confirmModal") && el("confirmModal").classList.contains("show")){ closeConfirmModal(e, false); return; }
     if(el("welcomeModal") && el("welcomeModal").classList.contains("show")){ dismissWelcome(e); return; }
@@ -37517,7 +37562,7 @@ window.addEventListener("keydown", function(e){
     }
     return;
   }
-  if(tag === "input" || tag === "textarea" || tag === "select") return;
+  if(activeModal() || isEditableShortcutTarget(e.target) || e.altKey || e.ctrlKey || e.metaKey) return;
   if(e.key === "1") switchTab("desk", false, e);
   else if(e.key === "2") switchTab("ledger", false, e);
   else if(e.key === "3") switchTab("breed", false, e);
@@ -37575,6 +37620,7 @@ document.querySelectorAll(".gb-tab").forEach(function(tab){
 
 function closeGuidebook(e){
   el("guidebookModal").classList.remove("show");
+  restoreModalFocus();
   playSfx("modal_close", e);
 }
 el("closeGuidebookBtn").addEventListener("click", closeGuidebook);
@@ -38262,6 +38308,7 @@ if(!reducedMotion() && !document.hidden) window.__farmerRafId = requestAnimation
 else setFarmerDir("down");
 if(__storageRecoveryNotes.length){ showToast("存档异常已自动安全恢复：" + __storageRecoveryNotes[0]); }
 try { if(localStorage.getItem(KEYS.onboarded) !== "1") el("welcomeModal").classList.add("show"); } catch(e){ el("welcomeModal").classList.add("show"); }
+if(activeModal()) focusModal(activeModal(), el("askGuideNo"));
 
 /* ===== v18.2 评分强化层：只读桥接（追加导出，不改动上方任何既有逻辑与画面） ===== */
 window.__v179 = {
@@ -39396,6 +39443,7 @@ function openPanel(){
   var p = $("v179Panel"); if(!p) return;
   lastFocus = document.activeElement;
   p.removeAttribute("hidden");
+  var fab = $("v179Fab"); if(fab) fab.setAttribute("aria-expanded", "true");
   renderTab(curTab);
   var c = $("v179CloseBtn"); if(c) c.focus();
 }
@@ -39403,6 +39451,7 @@ var lastFocus = null;
 function closePanel(){
   var p = $("v179Panel"); if(!p) return;
   p.setAttribute("hidden", "hidden");
+  var fab = $("v179Fab"); if(fab) fab.setAttribute("aria-expanded", "false");
   if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
 }
 function togglePanel(){
@@ -39452,9 +39501,10 @@ function editableTarget(n){
   return t === "input" || t === "textarea" || t === "select" || (n && n.isContentEditable);
 }
 document.addEventListener("keydown", function(e){
+  if(e.defaultPrevented || e.isComposing || modalOpen()) return;
   if(e.altKey && !e.ctrlKey && !e.metaKey){
+    if(editableTarget(e.target)) return;
     var k = e.key.toLowerCase();
-    var btns = document.querySelectorAll('.switch-btn[data-key]');
     if(k >= "1" && k <= "4"){
       if(editableTarget(e.target)) return;
       var key = SWK[parseInt(k, 10) - 1];
@@ -39827,7 +39877,7 @@ window.__v180painted=false;
 try{
   if(typeof drawPxBackdrop==='function'){var __v180orig=drawPxBackdrop;window.drawPxBackdrop=function(t){try{__v180orig(t);}catch(e){}try{paintRealism(t);}catch(e){}};}
 }catch(e){}
-try{(function __v180loop(ts){try{paintRealism(ts||0);}catch(e){}requestAnimationFrame(__v180loop);})();}catch(e){}
+// v18.2 removes the overlay; there is no independent overlay animation loop.
 window.__v180={version:'v18.2',painted:function(){return !!window.__v180painted;}};
 
 /* ================= 存档令牌跨设备迁移（走原 farm_* 本地存档通道，无假云） ================= */
@@ -39885,7 +39935,7 @@ function runChecks(){
   var painted=!!window.__v180painted;
   var varReport='';
   try{var sc=$('bgPixelCanvas');var g=sc.getContext('2d');var w=sc.width,h=sc.height;
-    var d=g.getImageData(0,Math.floor(h*0.62),Math.min(w,200),40).data;var sum=0,sum2=0,n=d.length/4;for(var q=0;q<d.length;q+=16){var lum=(d[q]+d[q+1]+d[q+2])/3;sum+=lum;sum2+=lum*lum;}var mean=sum/n;var variance=sum2/n-mean*mean;
+    var d=g.getImageData(0,Math.floor(h*0.62),Math.min(w,200),40).data;var sum=0,sum2=0,n=0;for(var q=0;q<d.length;q+=16){var lum=(d[q]+d[q+1]+d[q+2])/3;sum+=lum;sum2+=lum*lum;n++;}var mean=n?sum/n:0;var variance=n?Math.max(0,sum2/n-mean*mean):0;
     varReport='地面亮度方差='+Math.round(variance)+'（阈值>60判纹理活跃）';add(!painted,'硬项·遮挡层已移除（农场主体完整显示）','叠加层绘制:'+(painted?'仍在覆盖':'已移除')+'；'+varReport);
   }catch(e){varReport='取样失败:'+e;add(!painted,'遮挡层已移除',varReport);}
   // 单文件离线纯净：无外部可加载资源
@@ -39907,7 +39957,7 @@ function runChecks(){
     }
     return sN>0?('main 有 '+sN+' 种 S 配法，例：'+ex):('未命中(engine ok)');
   },'engine-n/a');
-  add(sReach.indexOf('种 S')>=0||sReach==='engine-n/a','出 S 可达·沿用原评测引擎',sReach);
+  add(sReach.indexOf('种 S')>=0,'出 S 可达·沿用原评测引擎',sReach);
   return out;
 }
 function injectChecks(){
@@ -39935,10 +39985,10 @@ function dockBtns(){
     // 更新文案为 v18.2 且默认小型态（不压字）
     var lab=fab.querySelector('span:last-child');if(lab){lab.textContent='提分';lab.className='v180-lab';}
     var dot=fab.querySelector('.v179-dot');if(!dot){fab.innerHTML='<span class="v179-dot"></span><span class="v180-lab">提分</span>';}
-    fab.classList.add('v180-mini');
+    if(!fab.__v180d) fab.classList.add('v180-mini');
     mkDockable(fab,'fab');
     // 长按/双击在 mkDockable 内已做归位；再增右键切大小
-    fab.addEventListener('dblclick',function(e){fab.classList.toggle('v180-mini');setTimeout(function(){mkDockable.__r&&0;var saved=safe(function(){return JSON.parse(localStorage.getItem('v180_dock_fab')||'null');},null);if(saved){var c=clamp(fab,saved.x,saved.y);fab.style.left=c.x+'px';fab.style.top=c.y+'px';}},30);});
+    if(!fab.__v180MiniBound){ fab.__v180MiniBound=true; fab.addEventListener('dblclick',function(e){fab.classList.toggle('v180-mini');setTimeout(function(){mkDockable.__r&&0;var saved=safe(function(){return JSON.parse(localStorage.getItem('v180_dock_fab')||'null');},null);if(saved){var c=clamp(fab,saved.x,saved.y);fab.style.left=c.x+'px';fab.style.top=c.y+'px';}},30);}); }
   }
   var bgm=$('bgmBtn');if(bgm){mkDockable(bgm,'bgm');}
 }
@@ -40113,7 +40163,7 @@ try{var mo2=new MutationObserver(function(){var f=$('v179Fab');if(f&&!f.__v180d)
     h+='<div class="v180-it"><span class="v180-ok">●通过</span><span>生态工单系统生效 · 累计完成 '+ecoN+' 单</span></div>';
     h+='<div class="v180-it"><span class="v180-ok">●通过</span><span>巡游进度轨生效 · 累计巡游 '+(pt.count||0)+' 次</span></div>';
     var plantOn=safe(function(){return !!window.__v180painted;},false);
-    h+='<div class="v180-it"><span class="'+(plantOn?'v180-ok':'v180-no')+'">'+(plantOn?'●通过':'○待生效')+'</span><span>实景植被引擎仍生效（继承 v18.0）</span></div>';
+    h+='<div class="v180-it"><span class="'+(!plantOn?'v180-ok':'v180-no')+'">'+(!plantOn?'●通过':'✗未过')+'</span><span>实景植被遮挡层已移除（v18.2）</span></div>';
     box.innerHTML=h;
     var scroller=panel.querySelector('.v179-scroll')||panel; if(!panel.contains(box)) scroller.appendChild(box);
   }
@@ -40128,9 +40178,15 @@ try{var mo2=new MutationObserver(function(){var f=$('v179Fab');if(f&&!f.__v180d)
   }
 
   document.addEventListener('keydown',function(e){
-    var tag=(e.target&&(e.target.tagName||'')).toLowerCase();
-    if(tag==='input'||tag==='textarea'||tag==='select') return;
-    if(e.altKey && (e.key==='w'||e.key==='W')){ e.preventDefault(); var p=$('v179Panel'); if(p){ p.removeAttribute('hidden'); } injectTab(); selectEco(); }
+    var target=e.target, tag=(target&&(target.tagName||"")).toLowerCase();
+    if(e.defaultPrevented || e.isComposing || document.querySelector(".modal-mask.show") || tag==="input" || tag==="textarea" || tag==="select" || (target && target.isContentEditable)) return;
+    if(e.altKey && !e.ctrlKey && !e.metaKey && (e.key==='w'||e.key==='W')){
+      e.preventDefault();
+      var p=$('v179Panel'), fab=$('v179Fab');
+      if(!p || !fab) return;
+      if(p.hasAttribute('hidden')) fab.click();
+      injectTab(); selectEco();
+    }
   });
 
   function boot(){
