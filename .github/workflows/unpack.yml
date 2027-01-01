@@ -26,8 +26,7 @@ jobs:
           rm -rf "$src/.git"
           cp -a "$src"/. .
           rm -f agent-workstation-survival.zip .github/workflows/unpack.yml
-          find . -path ./.git -prune -o -type f \( -iname '*bgm*' -o -iname '*music*' -o -name '*夜与青*' -o -name '*青花瓷*' \) -print -delete
-          rmdir .github/workflows .github 2>/dev/null || true
+                    rmdir .github/workflows .github 2>/dev/null || true
           readme=README.md
           if [ ! -f "$readme" ] && [ -f README ]; then readme=README; fi
           if [ ! -f "$readme" ]; then printf '# Agent工位生存记\n\nAgent工位生存记 - 千问Go小应用大赛作品\n' > "$readme"; fi
