@@ -39317,7 +39317,7 @@ function collectChecks(cb){
 }
 
 /* ---------- 面板 ---------- */
-var curTab = "score";
+var curTab = "score", ecoTabRenderer = null;
 var TABS = [["score", "评分自评"], ["solver", "配法参谋"], ["daily", "每日一挑"], ["check", "实测自检"], ["keys", "快捷键"]];
 function trendSvg(log){
   if(!log || log.length < 2) return '<p class="v179-muted">跑一次评测后，这里会画出本面板旁路记录的真实算力费曲线（最近 ' + (log ? log.length : 0) + " 条，最多留 30 条）。</p>";
@@ -39351,6 +39351,7 @@ function scoreRows(){
 }
 function renderTab(id){
   curTab = id || curTab;
+  if(curTab === "eco"){ if(ecoTabRenderer){ecoTabRenderer();return;} curTab="score"; }
   var tabs = document.querySelectorAll("#v179Tabs .v179-tab");
   for(var i = 0; i < tabs.length; i++){ var selected=tabs[i].getAttribute("data-t")===curTab; tabs[i].setAttribute("aria-selected", selected?"true":"false"); tabs[i].tabIndex=selected?0:-1; }
   var body = $("v179Body"); if(!body) return;
@@ -39495,6 +39496,12 @@ function closePanel(){
   var fab = $("v179Fab"); if(fab) fab.setAttribute("aria-expanded", "false");
   if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
 }
+// Shared view state for the late-added ecology tab.
+window.__v179PanelUI={
+  registerEco:function(render){ecoTabRenderer=render;},
+  selectEco:function(){renderTab("eco");},
+  close:closePanel
+};
 function togglePanel(){
   var p = $("v179Panel"); if(!p) return;
   if(p.hasAttribute("hidden")) openPanel(); else closePanel();
@@ -40170,7 +40177,7 @@ try{var mo2=new MutationObserver(function(){var f=$('v179Fab');if(f&&!f.__v180d)
     });
     html+='<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><button class="v181-btn" id="v181GoRun">去跑评测</button><button class="v181-btn" id="v181Solver">查 S 配法</button></div><div id="v181PatrolHistWrap"></div>';
     body.innerHTML=html;
-    var g=$('v181GoRun'); if(g) g.addEventListener('click',function(){ var bb=B(); if(bb&&bb.switchTab) safe(function(){bb.switchTab('desk',true,null);},0); var p=$('v179Panel'); if(p)p.setAttribute('hidden','hidden'); var rb=$('runBtn'); if(rb){ try{rb.focus();}catch(e){} } });
+    var g=$('v181GoRun'); if(g) g.addEventListener('click',function(){ var bb=B(); if(bb&&bb.switchTab) safe(function(){bb.switchTab('desk',true,null);},0); if(window.__v179PanelUI)window.__v179PanelUI.close(); var rb=$('runBtn'); if(rb){ try{rb.focus();}catch(e){} } });
     var s2=$('v181Solver'); if(s2) s2.addEventListener('click',function(){ var tab=document.querySelector('#v179Tabs [data-t="solver"]'); if(tab) tab.click(); });
     renderPatrolHist();
   }
@@ -40182,7 +40189,9 @@ try{var mo2=new MutationObserver(function(){var f=$('v179Fab');if(f&&!f.__v180d)
   }
 
   function injectTab(){ var tabs=$('v179Tabs'); if(!tabs) return; if(!$('v181TabBtn')){ var tb=document.createElement('button'); tb.className='v179-tab'; tb.id='v181TabBtn'; tb.setAttribute('data-t','eco'); tb.setAttribute('role','tab'); tb.setAttribute('aria-controls','v179Body'); tb.setAttribute('aria-selected','false'); tb.tabIndex=-1; tb.textContent='生态工单'; tabs.appendChild(tb); } }
-  function selectEco(){ injectTab(); var tabs=$('v179Tabs'); if(!tabs) return; var btns=tabs.querySelectorAll('.v179-tab'); for(var i=0;i<btns.length;i++){ var selected=btns[i].getAttribute('data-t')==='eco'; btns[i].setAttribute('aria-selected',selected?'true':'false'); btns[i].tabIndex=selected?0:-1; } var body=$('v179Body'); if(body) body.setAttribute('aria-labelledby','v181TabBtn'); renderEco(); }
+  function renderEcoTab(){ injectTab(); var tabs=$('v179Tabs'); if(!tabs) return; var btns=tabs.querySelectorAll('.v179-tab'); for(var i=0;i<btns.length;i++){ var selected=btns[i].getAttribute('data-t')==='eco'; btns[i].setAttribute('aria-selected',selected?'true':'false'); btns[i].tabIndex=selected?0:-1; } var body=$('v179Body'); if(body) body.setAttribute('aria-labelledby','v181TabBtn'); renderEco(); }
+  if(window.__v179PanelUI)window.__v179PanelUI.registerEco(renderEcoTab);
+  function selectEco(){if(window.__v179PanelUI)window.__v179PanelUI.selectEco();}
   document.addEventListener('click',function(e){ var tab=e.target && e.target.closest ? e.target.closest('#v181TabBtn') : null; if(tab){ e.preventDefault(); selectEco(); } }, true);
 
   var SELFSCORE=[
