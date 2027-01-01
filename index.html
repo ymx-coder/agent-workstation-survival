@@ -4808,7 +4808,7 @@ html[data-device="phone"] #bgmVolSlider{width:44px}
 #volSlider,#bgmVolSlider{width:150px!important;min-width:150px!important;pointer-events:auto!important;touch-action:pan-x!important}
 html[data-device="phone"] #volSlider,html[data-device="phone"] #bgmVolSlider{width:110px!important;min-width:110px!important}
 .vol-pill{pointer-events:auto!important}
-#bgmBtn{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;right:14px!important;z-index:999!important}
+#bgmBtn{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;right:14px!important;z-index:114!important}
 
 /* === v14.3 自由演练蓝图模式高对比精修：提亮主标题+深海蓝描边底衬+清晰工程蓝图文字 === */
 html[data-device="desktop"] body.is-practice .masthead,
@@ -37117,12 +37117,12 @@ function switchGuideTab(tabKey){
 
 // 四块镂空遮罩教程引擎（绝不挡住目标按钮点击）
 var TOUR_STEP_FREQS = [523.25, 554.37, 587.33, 622.25, 659.25, 783.99, 880.00, 987.77, 1046.50];
-var tourScrollBound = false;
+var tourScrollBound = false, tourScrollFrame = 0, tourPlacementVersion = 0;
 
 function clearTourHighlight(){ document.querySelectorAll(".guide-spot").forEach(function(n){ n.classList.remove("guide-spot"); }); }
 
 function stopTour(silent, ev, isDone){
-  var wasActive = tourIdx >= 0; tourIdx = -1; clearTourHighlight();
+  var wasActive = tourIdx >= 0; tourIdx = -1; tourPlacementVersion++; clearTourHighlight();
   var card = el("guideCard"), tag = el("guideTag");
   el("guideBackdrop").classList.remove("show");
   if(card){
@@ -37194,15 +37194,22 @@ function placeGuideRing(){
   if(!t || !ring || !tag) return;
   var b = getGuideSafeBounds();
   var r = t.getBoundingClientRect();
-  if(r.width <= 0 || r.height <= 0) return;
   var pad = b.isPhone ? 4 : 6;
+  var backdrop = el("guideBackdrop");
+  var visible = r.width > 0 && r.height > 0 && r.bottom > 6 && r.top < b.vh - 4 && r.right > 4 && r.left < b.vw - 4;
+  if(!visible){
+    ring.classList.remove("show");
+    tag.classList.remove("show");
+    backdrop.classList.remove("show");
+    return;
+  }
+  backdrop.classList.add("show");
   var isSwitchStep = st.target.indexOf("row-") === 0;
-  var maxH = isSwitchStep ? Math.max(56, r.height + pad * 2) : Math.max(56, b.vh * 0.42);
+  var maxH = isSwitchStep ? r.height + pad * 2 : Math.max(56, b.vh * 0.42);
   var left = Math.max(4, r.left - pad);
   var top = Math.max(6, r.top - pad);
-  var w = Math.min(b.vw - left - 4, r.width + pad * 2);
-  var h = Math.min(maxH, r.height + pad * 2);
-  if(top + h > b.vh - 4) h = Math.max(40, b.vh - 4 - top);
+  var w = Math.max(0, Math.min(b.vw - 4, r.right + pad) - left);
+  var h = Math.max(0, Math.min(maxH, Math.min(b.vh - 4, r.bottom + pad) - top));
   ring.style.left = left + "px"; ring.style.top = top + "px"; ring.style.width = w + "px"; ring.style.height = h + "px"; ring.classList.add("show");
   updateCutoutMasks(left, top, w, h);
 
@@ -37288,9 +37295,11 @@ function placeGuideRing(){
 function bindTourContainerScroll(){
   if(tourScrollBound) return;
   tourScrollBound = true;
-  document.querySelectorAll("main.tab-pane").forEach(function(pane){
-    pane.addEventListener("scroll", function(){ if(tourIdx >= 0) placeGuideRing(); }, { passive: true });
-  });
+  // Scroll events on inner panes do not bubble; capture them, including sections.
+  document.addEventListener("scroll",function(e){
+    if(tourIdx < 0 || tourScrollFrame || (el("guideCard") && el("guideCard").contains(e.target))) return;
+    tourScrollFrame=requestAnimationFrame(function(){tourScrollFrame=0;placeGuideRing();});
+  },{capture:true,passive:true});
 }
 
 function ensureTargetVisible(target){
@@ -37299,8 +37308,13 @@ function ensureTargetVisible(target){
   var r = target.getBoundingClientRect();
   var outOfView = r.top < b.topSafe + 12 || r.bottom > (b.vh - b.botSafe - 12) || r.left < 0 || r.right > b.vw;
   if(outOfView){
-    try { target.scrollIntoView({ block: "center", inline: "nearest", behavior: "auto" }); }
-    catch(_e){ target.scrollIntoView(true); }
+    // Large panels should expose their heading rather than their middle.
+    var tall = r.height > b.vh - b.topSafe - b.botSafe - 24;
+    var margin = target.style.scrollMarginTop;
+    if(tall)target.style.scrollMarginTop=(b.topSafe+12)+"px";
+    try { target.scrollIntoView({ block: tall ? "start" : "center", inline: "nearest", behavior: "instant" }); }
+    catch(_e){ target.scrollIntoView(tall); }
+    finally{target.style.scrollMarginTop=margin;}
   }
 }
 
@@ -37332,10 +37346,12 @@ function renderTourStep(ev, dir){
   var target = el(st.target);
   if(target){
     target.classList.add("guide-spot");
+    var version=++tourPlacementVersion;
+    function stillCurrent(){ return version===tourPlacementVersion && tourIdx>=0 && target.classList.contains("guide-spot"); }
     ensureTargetVisible(target);
-    requestAnimationFrame(placeGuideRing);
-    setTimeout(function(){ ensureTargetVisible(target); placeGuideRing(); }, 80);
-    setTimeout(placeGuideRing, 320);
+    requestAnimationFrame(function(){if(stillCurrent())placeGuideRing();});
+    setTimeout(function(){ if(stillCurrent()){ensureTargetVisible(target);placeGuideRing();} }, 80);
+    setTimeout(function(){ if(stillCurrent()){ensureTargetVisible(target);placeGuideRing();} }, 320);
   }
 }
 

@@ -151,6 +151,41 @@ def main():
         # Count synthetic events without causing a real runtime failure.
         check('ordinary error accounting',page.evaluate("(()=>{let start=window.__v180Err;window.dispatchEvent(new ErrorEvent('error',{message:'test event'}));window.dispatchEvent(new Event('unhandledrejection'));return window.__v180Err===start+2})()"))
         mobile.close()
+        # Isolated tutorial geometry and overlay hit-testing, no gameplay actions.
+        for width,height,touch in [(1280,900,False),(390,844,True),(320,568,True),(844,390,False),(1024,720,False)]:
+            tourctx=browser.new_context(viewport={'width':width,'height':height},is_mobile=touch,has_touch=touch,device_scale_factor=1.25 if width==1024 else 1,offline=True)
+            tourctx.route("http**://**/*",lambda r:r.abort())
+            tourctx.add_init_script("HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; window.AudioContext = undefined; window.webkitAudioContext = undefined;")
+            tp=tourctx.new_page();tp.on('pageerror',lambda e:errors.append(str(e)))
+            tp.goto(HTML.as_uri(),wait_until='domcontentloaded')
+            tp.wait_for_selector('#welcomeModal.show')
+            viewport=f'{width}x{height}'
+            check('welcome masks floating music control '+viewport,tp.evaluate("(()=>{let b=document.getElementById('bgmBtn'),r=b.getBoundingClientRect(),n=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return n!==b&&!b.contains(n)&&document.querySelector('.modal-mask.show').contains(n)})()"))
+            tp.locator('#askGuideYes').click()
+            expected=['row-pin','row-perm','row-confirm','row-validator','runBtn','farmDiaryPanel','ledgerPanel','greenhousePanel','shippingBinPanel']
+            def geometry(expected_target):
+                return tp.evaluate("""id=>{let t=document.querySelector('.guide-spot'),g=document.getElementById('guideRing');if(!t||t.id!==id||!g.classList.contains('show'))return false;let r=t.getBoundingClientRect(),x=parseFloat(g.style.left),y=parseFloat(g.style.top),w=parseFloat(g.style.width),h=parseFloat(g.style.height);return x>=0&&y>=0&&x+w<=innerWidth+1&&y+h<=innerHeight+1&&w>0&&h>0&&r.right>x&&r.left<x+w&&r.bottom>y&&r.top<y+h}""",expected_target)
+            for i,target in enumerate(expected):
+                tp.wait_for_timeout(630)
+                check('tutorial target intersects viewport and ring '+viewport+' '+target,geometry(target))
+                if i<len(expected)-1:tp.locator('#guideNext').evaluate("(n)=>n.click()")
+            # Previous and next in one event-loop burst; stale timers may not scroll old targets.
+            tp.evaluate("document.getElementById('guidePrev').click();document.getElementById('guidePrev').click();document.getElementById('guideNext').click()")
+            tp.wait_for_timeout(630)
+            check('rapid previous-next stays on current target '+viewport,geometry('greenhousePanel'))
+            if touch:
+                tp.set_viewport_size({'width':height,'height':width})
+                tp.wait_for_timeout(750)
+                check('tutorial ring clipped after orientation change '+viewport,tp.evaluate("(()=>{let g=document.getElementById('guideRing');if(!g.classList.contains('show'))return true;return parseFloat(g.style.top)+parseFloat(g.style.height)<=innerHeight+1})()"))
+            tp.keyboard.press('Escape')
+            tp.wait_for_timeout(450)
+            check('tutorial exit cancels pending placement '+viewport,tp.evaluate("!document.getElementById('guideRing').classList.contains('show')&&!document.getElementById('guideBackdrop').classList.contains('show')"))
+            # Modal overlay must also cover the floating control after replay.
+            tp.locator('#topHelpBtn').evaluate("(n)=>n.click()")
+            tp.wait_for_selector('#guidebookModal.show')
+            check('guidebook masks floating music control '+viewport,tp.evaluate("(()=>{let b=document.getElementById('bgmBtn'),r=b.getBoundingClientRect(),n=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return n!==b&&!b.contains(n)&&document.querySelector('.modal-mask.show').contains(n)})()"))
+            tp.keyboard.press('Escape')
+            tourctx.close()
         print('PASS',len(results),results)
         print('PAGE_ERRORS',errors)
         assert not errors, errors
