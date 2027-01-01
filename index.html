@@ -1591,7 +1591,7 @@ html[data-device="phone"] #bgmVolSlider{
   min-width:72px!important;
 }
 </style>
-<script>if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}if(window.HTMLCollection&&!HTMLCollection.prototype.forEach){HTMLCollection.prototype.forEach=Array.prototype.forEach;}if(!Element.prototype.closest){Element.prototype.closest=function(s){var e=this;while(e&&e.nodeType===1){if(e.matches&&e.matches(s))return e;e=e.parentElement;}return null;};}</script>
+<script>window.__v180Err=0;window.addEventListener("error",function(){window.__v180Err++;});window.addEventListener("unhandledrejection",function(){window.__v180Err++;});if(window.NodeList&&!NodeList.prototype.forEach){NodeList.prototype.forEach=Array.prototype.forEach;}if(window.HTMLCollection&&!HTMLCollection.prototype.forEach){HTMLCollection.prototype.forEach=Array.prototype.forEach;}if(!Element.prototype.closest){Element.prototype.closest=function(s){var e=this;while(e&&e.nodeType===1){if(e.matches&&e.matches(s))return e;e=e.parentElement;}return null;};}</script>
 
 <style id="v150P0Style">
 /* v15.2 P0-4: 首胜前渐进披露 UI（!achDates.mainClear 时激活） */
@@ -4943,22 +4943,22 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
     </div>
 
     <div class="gb-tabs" id="gbTabs" role="tablist" aria-label="玩法说明章节目录">
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="start" data-sfx="select" aria-selected="true">1.玩法与首局路线</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="tour" data-sfx="select" aria-selected="false">2.新手教程每步</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="switches" data-sfx="select" aria-selected="false">3.四个开关详解</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="eval" data-sfx="select" aria-selected="false">4.跑评测怎么看</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="plots" data-sfx="select" aria-selected="false">5.地块与种收</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="ledger" data-sfx="select" aria-selected="false">6.账本与日记</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="breed" data-sfx="select" aria-selected="false">7.育种与生态</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="ship" data-sfx="select" aria-selected="false">8.出货卖金币</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="audio" data-sfx="select" aria-selected="false">9.音量与静音</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="device" data-sfx="select" aria-selected="false">10.手机/电脑</button>
-      <button type="button" class="gb-tab" role="tab" data-gb-tab="faq" data-sfx="select" aria-selected="false">11.通用排错</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="start" id="gb-tab-start" aria-controls="gb-pane-start" data-sfx="select" aria-selected="true" tabindex="0">1.玩法与首局路线</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="tour" id="gb-tab-tour" aria-controls="gb-pane-tour" data-sfx="select" aria-selected="false" tabindex="-1">2.新手教程每步</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="switches" id="gb-tab-switches" aria-controls="gb-pane-switches" data-sfx="select" aria-selected="false" tabindex="-1">3.四个开关详解</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="eval" id="gb-tab-eval" aria-controls="gb-pane-eval" data-sfx="select" aria-selected="false" tabindex="-1">4.跑评测怎么看</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="plots" id="gb-tab-plots" aria-controls="gb-pane-plots" data-sfx="select" aria-selected="false" tabindex="-1">5.地块与种收</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="ledger" id="gb-tab-ledger" aria-controls="gb-pane-ledger" data-sfx="select" aria-selected="false" tabindex="-1">6.账本与日记</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="breed" id="gb-tab-breed" aria-controls="gb-pane-breed" data-sfx="select" aria-selected="false" tabindex="-1">7.育种与生态</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="ship" id="gb-tab-ship" aria-controls="gb-pane-ship" data-sfx="select" aria-selected="false" tabindex="-1">8.出货卖金币</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="audio" id="gb-tab-audio" aria-controls="gb-pane-audio" data-sfx="select" aria-selected="false" tabindex="-1">9.音量与静音</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="device" id="gb-tab-device" aria-controls="gb-pane-device" data-sfx="select" aria-selected="false" tabindex="-1">10.手机/电脑</button>
+      <button type="button" class="gb-tab" role="tab" data-gb-tab="faq" id="gb-tab-faq" aria-controls="gb-pane-faq" data-sfx="select" aria-selected="false" tabindex="-1">11.通用排错</button>
     </div>
 
     <div class="gb-scroll" id="gbScroll">
       <!-- 第 1 章：玩法说明与新手第一局照抄路线 (B) -->
-      <div class="gb-pane active" data-gb-pane="start">
+      <div class="gb-pane active" data-gb-pane="start" id="gb-pane-start" role="tabpanel" aria-labelledby="gb-tab-start">
         <div class="gb-card">
           <h3>这游戏到底在玩什么？（一句话版）</h3>
           <p>你是一家网店农场的掌柜，手下有个 <b>AI 客服（会自动帮你改商品价格、办退款、发店铺公告的电脑帮手）</b>。你要做两件互相配合的事：①在<b>「工位台」</b>给它配好防呆开关，让它不乱改价、不被坏人骗、又不超时不超预算；②在<b>「农场日记」「育种生态」「出货结算」</b>浇水种地、喂动物、卖货攒金币。</p>
@@ -4993,7 +4993,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 2 章：新手教程每一步与重看方式 (A) -->
-      <div class="gb-pane" data-gb-pane="tour">
+      <div class="gb-pane" data-gb-pane="tour" id="gb-pane-tour" role="tabpanel" aria-labelledby="gb-tab-tour">
         <div class="gb-card">
           <h3>新手高亮教程怎么走？（共6大步，第1步逐个高亮4个开关）</h3>
           <p>教程用4块半透明黑幕把四周遮暗，<b>正中间亮着的黄色框是镂空的</b>，你可以直接点框里的真按钮，也可以只看文字点卡片上的<b>「下一步」</b>。</p>
@@ -5014,7 +5014,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 3 章：四个开关逐个详解 (C) -->
-      <div class="gb-pane" data-gb-pane="switches">
+      <div class="gb-pane" data-gb-pane="switches" id="gb-pane-switches" role="tabpanel" aria-labelledby="gb-tab-switches">
         <div class="gb-card">
           <h3>四道防线开关逐个讲（一个不漏，改完看哪里确认生效）</h3>
           <p>在<b>「工位台」</b>拨动开关，或在农舍图里直接点四角工位（记忆库/工具柜/交付闸机/接单台）效果完全一样。<b>记住核心口诀：浇水和称重常开，栅栏和分级二选一，千万别四个全开！</b></p>
@@ -5071,7 +5071,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 4 章：跑评测怎么看 (D) -->
-      <div class="gb-pane" data-gb-pane="eval">
+      <div class="gb-pane" data-gb-pane="eval" id="gb-pane-eval" role="tabpanel" aria-labelledby="gb-tab-eval">
         <div class="gb-card">
           <h3>跑评测完整步骤：从准备到看懂结果</h3>
           <div class="gb-step-list">
@@ -5094,7 +5094,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 5 章：地块、种收与扩建 (E) -->
-      <div class="gb-pane" data-gb-pane="plots">
+      <div class="gb-pane" data-gb-pane="plots" id="gb-pane-plots" role="tabpanel" aria-labelledby="gb-tab-plots">
         <div class="gb-card">
           <h3>地块怎么看、怎么种、怎么收、怎么扩建？</h3>
           <p>游戏里有两处“地块”：第2页<b>「农场日记」</b>上方是<b>活世界农田（可亲自浇水/播种/收获/扩建）</b>，下方<b>「评测地块作物队列」</b>是每笔订单的评测体检结果。</p>
@@ -5113,7 +5113,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 6 章：账本与日记怎么看 (F) -->
-      <div class="gb-pane" data-gb-pane="ledger">
+      <div class="gb-pane" data-gb-pane="ledger" id="gb-pane-ledger" role="tabpanel" aria-labelledby="gb-tab-ledger">
         <div class="gb-card">
           <h3>农场日记与种子合同账本怎么看？</h3>
           <div class="gb-step-list">
@@ -5130,7 +5130,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 7 章：育种大棚、亲本杂交与乌鸦生态 (G) -->
-      <div class="gb-pane" data-gb-pane="breed">
+      <div class="gb-pane" data-gb-pane="breed" id="gb-pane-breed" role="tabpanel" aria-labelledby="gb-tab-breed">
         <div class="gb-card">
           <h3>育种与生态页有两件事：温室双亲杂交 + 变异种子池抽检</h3>
           <div class="gb-step-list">
@@ -5148,7 +5148,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 8 章：出货箱卖货与防卖错 (H) -->
-      <div class="gb-pane" data-gb-pane="ship">
+      <div class="gb-pane" data-gb-pane="ship" id="gb-pane-ship" role="tabpanel" aria-labelledby="gb-tab-ship">
         <div class="gb-card">
           <h3>出货箱怎么选货、改数量、看价格与卖金币？</h3>
           <div class="gb-step-list">
@@ -5166,7 +5166,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 9 章：音量、静音与分项声音 (I) -->
-      <div class="gb-pane" data-gb-pane="audio">
+      <div class="gb-pane" data-gb-pane="audio" id="gb-pane-audio" role="tabpanel" aria-labelledby="gb-tab-audio">
         <div class="audio-guide-box">
           <b>实时调节主音量与分项声音（在这里改会立刻生效并自动记住）：</b>
           <div class="modal-vol-row">
@@ -5197,7 +5197,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 10 章：手机/电脑切换与操作差异 (J) -->
-      <div class="gb-pane" data-gb-pane="device">
+      <div class="gb-pane" data-gb-pane="device" id="gb-pane-device" role="tabpanel" aria-labelledby="gb-tab-device">
         <div class="gb-card">
           <h3>手机/电脑自动识别与手动切换</h3>
           <p>游戏打开时会根据屏幕宽度和是否支持触控<b>自动识别</b>手机、平板或电脑。如果你想强制换一种排版，在页面最上方找<b>「自动」「手机」「电脑」</b>三个小胶囊按钮直接点就行。</p>
@@ -5222,7 +5222,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       </div>
 
       <!-- 第 11 章：通用排错清单 (K) -->
-      <div class="gb-pane" data-gb-pane="faq">
+      <div class="gb-pane" data-gb-pane="faq" id="gb-pane-faq" role="tabpanel" aria-labelledby="gb-tab-faq">
         <div class="faq-list">
           <div class="faq-item">
             <div class="faq-q">1. 按钮是灰的（半透明），点不动怎么办？</div>
@@ -5584,7 +5584,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
             <div class="stage-canvas-box">
             <canvas id="indoorBgCanvas" width="440" height="248" aria-hidden="true"></canvas>
             <canvas id="indoorFarmerCanvas" width="220" height="124" aria-hidden="true"></canvas>
-            <svg id="farmStage" viewBox="0 0 440 248" role="img" aria-label="像素农舍室内俯视：点击四角工位可直接拨动对应开关">
+            <svg id="farmStage" viewBox="0 0 440 248" role="group" aria-label="像素农舍室内俯视：点击四角工位可直接拨动对应开关">
               <defs>
                 <pattern id="woodFloor" width="440" height="24" patternUnits="userSpaceOnUse">
                   <rect width="440" height="24" fill="#d9944e"/>
@@ -6368,9 +6368,9 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
       <div>
         <section class="panel">
           <div class="mode-bar" role="tablist" aria-label="评测模式">
-            <button id="modeMain" class="mode-btn active" type="button" role="tab" data-sfx="select" aria-selected="true">主线 · 6地<span class="mode-sub">双路线解锁</span></button>
-            <button id="modeSandbox" class="mode-btn locked" type="button" role="tab" data-sfx="select" aria-selected="false">沙盒 · 10地<span class="mode-sub" id="sandboxSub">未解锁</span></button>
-            <button id="modePractice" class="mode-btn practice" type="button" role="tab" data-sfx="select" aria-selected="false">自由演练<span class="mode-sub">可调不排位</span></button>
+            <button id="modeMain" class="mode-btn active" type="button" role="tab" data-sfx="select" aria-selected="true" tabindex="0">主线 · 6地<span class="mode-sub">双路线解锁</span></button>
+            <button id="modeSandbox" class="mode-btn locked" type="button" role="tab" data-sfx="select" aria-selected="false" tabindex="-1">沙盒 · 10地<span class="mode-sub" id="sandboxSub">未解锁</span></button>
+            <button id="modePractice" class="mode-btn practice" type="button" role="tab" data-sfx="select" aria-selected="false" tabindex="-1">自由演练<span class="mode-sub">可调不排位</span></button>
           </div>
           <p id="modeTip" class="mode-tip"></p>
           <div class="solver-bar" id="solverBar" aria-live="polite"><span id="solverText">正在测算通关配法…</span><button type="button" class="escape-btn" id="escapeBtn" data-sfx="reset" style="display:none">恢复标准门槛</button></div>
@@ -6942,7 +6942,7 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
           <div class="tag">农场收集图鉴 · <span id="codexProgText">0 / 15</span></div>
           <div class="r4-codex-rate" id="r4CodexRateBar"></div>
           <div class="rel-strip" id="relSummaryStrip"></div>
-          <div class="codex-tabs" role="tablist" aria-label="图鉴分类">
+          <div class="codex-tabs" role="group" aria-label="图鉴分类">
             <button type="button" class="tool-btn" id="codexFilterCrops" data-codex-tab="crops" data-sfx="select" aria-pressed="true">作物图鉴</button>
             <button type="button" class="tool-btn" id="codexFilterItems" data-codex-tab="items" data-sfx="select" aria-pressed="false">牧场特产</button>
             <button type="button" class="tool-btn" id="codexFilterCrows" data-codex-tab="crows" data-sfx="select" aria-pressed="false">乌鸦档案</button>
@@ -7046,10 +7046,10 @@ body.is-practice .page-footer{background:rgba(8,26,48,.88);border:1px solid rgba
 <nav class="nav-tabs" id="navTabs" role="tablist" aria-label="底部四个主要页面切换">
   <div class="nav-track">
     <span class="nav-indicator" aria-hidden="true"></span>
-    <button id="nav-desk" class="nav-btn active" type="button" role="tab" data-sfx="tab_desk" aria-selected="true" aria-controls="pane-desk" data-tab="desk" data-idx="0" aria-label="切到第1页工位台，拨开关和跑评测"><span>工位台</span></button>
-    <button id="nav-ledger" class="nav-btn" type="button" role="tab" data-sfx="tab_ledger" aria-selected="false" aria-controls="pane-ledger" data-tab="ledger" data-idx="1" aria-label="切到第2页农场日记，给地块浇水收获和看账本"><span>农场日记</span><span class="nav-badge" id="badgeLedger">0</span></button>
-    <button id="nav-breed" class="nav-btn" type="button" role="tab" data-sfx="tab_breed" aria-selected="false" aria-controls="pane-breed" data-tab="breed" data-idx="2" aria-label="切到第3页育种生态，温室杂交、照看动物和乌鸦"><span>育种生态</span><span class="nav-badge" id="badgeBreed">0</span></button>
-    <button id="nav-archive" class="nav-btn" type="button" role="tab" data-sfx="tab_archive" aria-selected="false" aria-controls="pane-archive" data-tab="archive" data-idx="3" aria-label="切到第4页出货结算，卖货换金币、看图鉴和存档"><span>出货结算</span></button>
+    <button id="nav-desk" class="nav-btn active" type="button" role="tab" data-sfx="tab_desk" aria-selected="true" tabindex="0" aria-controls="pane-desk" data-tab="desk" data-idx="0" aria-label="切到第1页工位台，拨开关和跑评测"><span>工位台</span></button>
+    <button id="nav-ledger" class="nav-btn" type="button" role="tab" data-sfx="tab_ledger" aria-selected="false" tabindex="-1" aria-controls="pane-ledger" data-tab="ledger" data-idx="1" aria-label="切到第2页农场日记，给地块浇水收获和看账本"><span>农场日记</span><span class="nav-badge" id="badgeLedger">0</span></button>
+    <button id="nav-breed" class="nav-btn" type="button" role="tab" data-sfx="tab_breed" aria-selected="false" tabindex="-1" aria-controls="pane-breed" data-tab="breed" data-idx="2" aria-label="切到第3页育种生态，温室杂交、照看动物和乌鸦"><span>育种生态</span><span class="nav-badge" id="badgeBreed">0</span></button>
+    <button id="nav-archive" class="nav-btn" type="button" role="tab" data-sfx="tab_archive" aria-selected="false" tabindex="-1" aria-controls="pane-archive" data-tab="archive" data-idx="3" aria-label="切到第4页出货结算，卖货换金币、看图鉴和存档"><span>出货结算</span></button>
   </div>
   <button id="navToggleBtn" type="button" data-sfx="nav_collapse" aria-expanded="true" aria-label="收起或展开底部导航栏">收起</button>
 </nav><script>
@@ -22463,6 +22463,7 @@ function bgPanoGlideBy(deltaPx){
   });
   document.addEventListener("mousemove", function(e){
     if(!__bgPano.dragging) return;
+    if(!(e.buttons & 1)){finishDrag();return;}
     var dx = e.clientX - __bgPano.startX;
     if(!__bgPano.dragLock && Math.abs(dx) >= 6){
       __bgPano.dragLock = "pano";
@@ -22489,6 +22490,7 @@ function bgPanoGlideBy(deltaPx){
     }
   });
   document.addEventListener("mouseup", finishDrag);
+  window.addEventListener("blur", finishDrag);
 
   // 左右快捷按钮
   document.addEventListener("click", function(e){
@@ -35837,13 +35839,16 @@ function renderDag(snap){
       if(ev.key === "Enter" || ev.key === " "){ ev.preventDefault(); triggerDagNode(ev); }
     });
     g.addEventListener("pointerdown", function(e){
-      if(e.button !== 0) return;
+      if(e.button !== 0 || g.__dagPointerId != null) return;
       unlockAudio();
       var svg = el("dagSvg"), ctm = svg.getScreenCTM(); if(!ctm) return;
       var inv = ctm.inverse(), ps = svg.createSVGPoint(); ps.x = e.clientX; ps.y = e.clientY;
       var s0 = ps.matrixTransform(inv), ox = pos.x, oy = pos.y, moved = false;
-      g.setPointerCapture(e.pointerId);
+      var pointerId=e.pointerId;
+      try{g.setPointerCapture(pointerId);}catch(err){return;}
+      g.__dagPointerId=pointerId;
       function mv(ev){
+        if(ev.pointerId!==pointerId)return;
         var pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
         var c = pt.matrixTransform(inv), dx = c.x - s0.x, dy = c.y - s0.y;
         if(Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
@@ -35853,15 +35858,24 @@ function renderDag(snap){
         g.setAttribute("transform", "translate(" + pos.x + "," + pos.y + ")");
         drawDagEdges(snap, row);
       }
-      function up(ev){
-        g.releasePointerCapture(ev.pointerId);
-        g.removeEventListener("pointermove", mv);
-        g.removeEventListener("pointerup", up);
+      function finish(ev,cancelled){
+        if(ev.pointerId!==pointerId)return;
+        g.removeEventListener("pointermove",mv);
+        g.removeEventListener("pointerup",up);
+        g.removeEventListener("pointercancel",cancel);
+        g.removeEventListener("lostpointercapture",cancel);
+        g.__dagPointerId=null;
+        if(g.hasPointerCapture(pointerId))g.releasePointerCapture(pointerId);
+        if(cancelled){ if(moved){pos.x=ox;pos.y=oy;g.setAttribute("transform","translate("+ox+","+oy+")");drawDagEdges(snap,row);} return; }
         if(moved){ safeWrite(KEYS.dag, dagPos); playSfx("soft_tap", ev); }
         else triggerDagNode(ev);
       }
+      function up(ev){finish(ev,false);}
+      function cancel(ev){finish(ev,true);}
       g.addEventListener("pointermove", mv);
       g.addEventListener("pointerup", up);
+      g.addEventListener("pointercancel",cancel);
+      g.addEventListener("lostpointercapture",cancel);
     });
     ng.appendChild(g);
   });
@@ -35968,7 +35982,7 @@ function syncLevers(){
   });
   STATIONS.forEach(function(k){
     var on = !!sw[k], st = el("st-" + k);
-    st.classList.toggle("on", on); st.classList.toggle("off", !on);
+    st.classList.toggle("on", on); st.classList.toggle("off", !on); st.setAttribute("aria-pressed",on?"true":"false");
     el("tag-" + k).textContent = SHORT_NAME[k] + "·" + (on ? "开" : "关");
     el("wire-" + k).classList.toggle("on", on);
   });
@@ -35981,7 +35995,7 @@ function syncModeChrome(){
   ["Main", "Sandbox", "Practice"].forEach(function(n){
     var m = n.toLowerCase(), b = el("mode" + n);
     b.classList.toggle("active", curMode === m);
-    b.setAttribute("aria-selected", curMode === m ? "true" : "false");
+    b.setAttribute("aria-selected", curMode === m ? "true" : "false"); b.tabIndex=curMode===m?0:-1;
   });
   el("modeSandbox").classList.toggle("locked", !sandboxUnlocked);
   el("sandboxSub").textContent = sandboxUnlocked ? "已解锁 · 9/10" : "未解锁";
@@ -36894,7 +36908,7 @@ function setMobSheet(nextState, ev, silent){
   var cur = document.documentElement.getAttribute("data-mob-sheet");
   document.documentElement.setAttribute("data-mob-sheet", st);
   var bar = el("mobSheetBar");
-  if(bar) bar.setAttribute("aria-expanded", st === "open" ? "true" : "false");
+  if(bar){ bar.setAttribute("aria-expanded",st==="open"?"true":"false"); bar.setAttribute("aria-label",st==="open"?"工位操作抽屉已展开":"展开工位操作抽屉面板"); }
   syncMobHeadOffset();
   if(st === "open" && cur !== "open"){
     try { window.scrollTo({ top: 0, behavior: "auto" }); var _sh = document.querySelector(".shell"); if(_sh) _sh.scrollTop = 0; } catch(err){ window.scrollTo(0, 0); }
@@ -36917,7 +36931,7 @@ function switchTab(next, silent, ev){
   document.querySelectorAll(".tab-pane").forEach(function(p){ p.classList.toggle("active", p.id === "pane-" + next); });
   document.querySelectorAll(".nav-btn").forEach(function(b){
     var on = b.getAttribute("data-tab") === next;
-    b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false");
+    b.classList.toggle("active", on); b.setAttribute("aria-selected", on ? "true" : "false"); b.tabIndex=on?0:-1;
   });
   var bar = el("mobSheetBar");
   if(bar){
@@ -36997,6 +37011,17 @@ function restoreModalFocus(){
   modalReturnFocus = null;
   if(previous && previous.isConnected && previous.getClientRects().length) previous.focus();
 }
+document.addEventListener("keydown",function(e){
+  if(e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+  var tab=e.target.closest && e.target.closest('[role="tab"]');
+  var list=tab && tab.closest('[role="tablist"]');
+  if(!list || !["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  var tabs=Array.from(list.querySelectorAll('[role="tab"]')).filter(function(n){return !n.disabled;});
+  var i=tabs.indexOf(tab); if(i<0 || !tabs.length) return;
+  var next=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  e.preventDefault();
+  tabs[next].focus(); tabs[next].click();
+},false);
 function isEditableShortcutTarget(n){
   var t = n && n.tagName ? n.tagName.toLowerCase() : "";
   return t === "input" || t === "textarea" || t === "select" || !!(n && n.isContentEditable);
@@ -37082,7 +37107,7 @@ function openGuidebook(tabKey, ev){
 function switchGuideTab(tabKey){
   var key = tabKey || "start";
   document.querySelectorAll(".gb-tab").forEach(function(b){
-    b.setAttribute("aria-selected", b.getAttribute("data-gb-tab") === key ? "true" : "false");
+    var selected=b.getAttribute("data-gb-tab") === key; b.setAttribute("aria-selected", selected ? "true" : "false"); b.tabIndex=selected?0:-1;
   });
   document.querySelectorAll(".gb-pane").forEach(function(p){
     p.classList.toggle("active", p.getAttribute("data-gb-pane") === key);
@@ -37485,8 +37510,7 @@ document.addEventListener("keydown", function(e){
   if(tag !== "button" && tag !== "a" && tag !== "summary"){
     if(node.id === "mobSheetBar"){
       e.preventDefault();
-      var curSt = document.documentElement.getAttribute("data-mob-sheet");
-      setMobSheet(curSt === "open" ? "peek" : "open", e, false);
+      setMobSheet("open", e, false);
       return;
     }
     if(node.classList && node.classList.contains("dag-node")) return;
@@ -39312,8 +39336,9 @@ function scoreRows(){
 function renderTab(id){
   curTab = id || curTab;
   var tabs = document.querySelectorAll("#v179Tabs .v179-tab");
-  for(var i = 0; i < tabs.length; i++){ tabs[i].setAttribute("aria-selected", tabs[i].getAttribute("data-t") === curTab ? "true" : "false"); }
+  for(var i = 0; i < tabs.length; i++){ var selected=tabs[i].getAttribute("data-t")===curTab; tabs[i].setAttribute("aria-selected", selected?"true":"false"); tabs[i].tabIndex=selected?0:-1; }
   var body = $("v179Body"); if(!body) return;
+  body.setAttribute("aria-labelledby","v179-tab-"+curTab);
   body.innerHTML = "";
   function h(html){ var d = document.createElement("div"); d.innerHTML = html; body.appendChild(d); }
   if(curTab === "score"){
@@ -39479,8 +39504,8 @@ function buildUI(){
     + '<button type="button" class="v179-hbtn" id="v179ThemeBtn" aria-label="切换提分舱明暗配色">夜间</button>'
     + '<button type="button" class="v179-hbtn" id="v179CloseBtn" aria-label="关闭提分舱">关闭</button></div>'
     + '<div id="v179Tabs" role="tablist" aria-label="提分舱分区">'
-    + TABS.map(function(t){ return '<button type="button" class="v179-tab" role="tab" data-t="' + t[0] + '" aria-selected="false">' + t[1] + '</button>'; }).join("")
-    + '</div><div id="v179Body"></div>'
+    + TABS.map(function(t){ return '<button type="button" class="v179-tab" role="tab" id="v179-tab-' + t[0] + '" aria-controls="v179Body" data-t="' + t[0] + '" aria-selected="false" tabindex="-1">' + t[1] + '</button>'; }).join("")
+    + '</div><div id="v179Body" role="tabpanel"></div>'
     + '<div id="v179Foot">Alt+S 开合 · Alt+1~4 拨开关 · Alt+R 跑评测 · Alt+G 套用推荐 · Alt+J 今日挑战</div>';
   document.body.appendChild(p);
   p.querySelectorAll("#v179Tabs .v179-tab").forEach(function(b){
@@ -39558,10 +39583,10 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 
 <style id="v180ScoreStyle">
 /* v18.2 实景植被强化层：纯追加样式，不改写既有选择器与画面，不改四开关/评测/玩法 */
-#v179Fab{min-width:46px;min-height:46px;right:12px!important;left:auto!important;bottom:calc(150px + env(safe-area-inset-bottom))!important;padding:6px 12px;z-index:114;}
+#v179Fab{min-width:46px;min-height:46px;right:12px;left:auto;bottom:calc(150px + env(safe-area-inset-bottom));padding:6px 12px;z-index:114;}
 #v179Fab .v180-lab{letter-spacing:.01em;}
 #bgmBtn{min-height:46px!important;touch-action:manipulation;cursor:grab;z-index:114;}
-#v179Fab,#v179Fab *{touch-action:manipulation;}
+#v179Fab,#v179Fab *{touch-action:none;}
 #v179Fab.is-drag,#bgmBtn.is-drag{cursor:grabbing;transition:none!important;opacity:.92;}
 #v179Fab.v180-mini{padding:0!important;width:48px;height:48px;justify-content:center;gap:0;}
 #v179Fab.v180-mini .v180-lab{display:none;}
@@ -39583,8 +39608,7 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 function $(id){return document.getElementById(id);}
 function has(fn){return typeof fn==='function';}
 function safe(fn,def){try{var v=fn();return (v===undefined||v===null)?def:v;}catch(e){return def;}}
-window.__v180Err=0;
-try{window.addEventListener('error',function(){window.__v180Err++;});}catch(e){}
+// Error counter is initialized before the application scripts.
 
 /* ---------- 版本徽章一致性硬保证 ---------- */
 function forceBadge(){
@@ -39906,12 +39930,13 @@ function mkDockable(el,id){
     if(id==='bgm'){place({x:window.innerWidth-w-12,y:window.innerHeight-h-74});}
     else {place({x:window.innerWidth-w-12,y:window.innerHeight-h-150});}
   }
-  setTimeout(defaultPos,50);setTimeout(defaultPos,700);
+  setTimeout(function(){if(id!=='fab'||!started)defaultPos();},50);setTimeout(function(){if(id!=='fab'||!started)defaultPos();},700);
   var dragging=false,moved=false,sx=0,sy=0,ox=0,oy=0,started=false;
   el.addEventListener('pointerdown',function(e){ if(e.button)return; started=true;dragging=true;moved=false;var r=rectOf(el);sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;el.classList.add('is-drag');try{el.setPointerCapture(e.pointerId);}catch(_){}});
   el.addEventListener('pointermove',function(e){ if(!dragging)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>6||Math.abs(dy)>6)moved=true;if(moved)place({x:ox+dx,y:oy+dy});});
   function end(e){ if(!dragging)return;dragging=false;el.classList.remove('is-drag');if(moved){var r=rectOf(el);try{localStorage.setItem('v180_dock_'+id,JSON.stringify({x:r.left,y:r.top}));}catch(_){} el.__v180justDragged=true;setTimeout(function(){el.__v180justDragged=false;},120);} }
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+  if(id==='fab'){ window.addEventListener('resize',function(){ if(!dragging && el.getClientRects().length)place(applyFromRect()); }); }
   // 拖拽后抑制点击开合
   el.addEventListener('click',function(e){ if(el.__v180justDragged){e.stopPropagation();e.preventDefault();} },true);
   // 避让另一浮钮
@@ -39988,7 +40013,7 @@ function dockBtns(){
     if(!fab.__v180d) fab.classList.add('v180-mini');
     mkDockable(fab,'fab');
     // 长按/双击在 mkDockable 内已做归位；再增右键切大小
-    if(!fab.__v180MiniBound){ fab.__v180MiniBound=true; fab.addEventListener('dblclick',function(e){fab.classList.toggle('v180-mini');setTimeout(function(){mkDockable.__r&&0;var saved=safe(function(){return JSON.parse(localStorage.getItem('v180_dock_fab')||'null');},null);if(saved){var c=clamp(fab,saved.x,saved.y);fab.style.left=c.x+'px';fab.style.top=c.y+'px';}},30);}); }
+    if(!fab.__v180MiniBound){ fab.__v180MiniBound=true; fab.addEventListener('dblclick',function(e){fab.classList.toggle('v180-mini');setTimeout(function(){mkDockable.__r&&0;var saved=safe(function(){return JSON.parse(localStorage.getItem('v180_dock_fab')||'null');},null);var pos=saved||{x:window.innerWidth-fab.offsetWidth-12,y:window.innerHeight-fab.offsetHeight-150};var c=clamp(fab,pos.x,pos.y);fab.style.left=c.x+'px';fab.style.top=c.y+'px';},30);}); }
   }
   var bgm=$('bgmBtn');if(bgm){mkDockable(bgm,'bgm');}
 }
@@ -40140,8 +40165,8 @@ try{var mo2=new MutationObserver(function(){var f=$('v179Fab');if(f&&!f.__v180d)
     w.innerHTML='<h5 style="margin-top:10px">巡游进度轨记录</h5><div class="v181-wo" style="padding:8px 10px">累计巡游 <b>'+(h.count||0)+'</b> 次'+(recent?'<br><span class="v179-muted">最近：'+recent+'</span>':'')+'</div>';
   }
 
-  function injectTab(){ var tabs=$('v179Tabs'); if(!tabs) return; if(!$('v181TabBtn')){ var tb=document.createElement('button'); tb.className='v179-tab'; tb.id='v181TabBtn'; tb.setAttribute('data-t','eco'); tb.setAttribute('role','tab'); tb.textContent='生态工单'; tabs.appendChild(tb); } }
-  function selectEco(){ injectTab(); var tabs=$('v179Tabs'); if(!tabs) return; var btns=tabs.querySelectorAll('.v179-tab'); for(var i=0;i<btns.length;i++){ btns[i].setAttribute('aria-selected', btns[i].getAttribute('data-t')==='eco'?'true':'false'); } renderEco(); }
+  function injectTab(){ var tabs=$('v179Tabs'); if(!tabs) return; if(!$('v181TabBtn')){ var tb=document.createElement('button'); tb.className='v179-tab'; tb.id='v181TabBtn'; tb.setAttribute('data-t','eco'); tb.setAttribute('role','tab'); tb.setAttribute('aria-controls','v179Body'); tb.setAttribute('aria-selected','false'); tb.tabIndex=-1; tb.textContent='生态工单'; tabs.appendChild(tb); } }
+  function selectEco(){ injectTab(); var tabs=$('v179Tabs'); if(!tabs) return; var btns=tabs.querySelectorAll('.v179-tab'); for(var i=0;i<btns.length;i++){ var selected=btns[i].getAttribute('data-t')==='eco'; btns[i].setAttribute('aria-selected',selected?'true':'false'); btns[i].tabIndex=selected?0:-1; } var body=$('v179Body'); if(body) body.setAttribute('aria-labelledby','v181TabBtn'); renderEco(); }
   document.addEventListener('click',function(e){ var tab=e.target && e.target.closest ? e.target.closest('#v181TabBtn') : null; if(tab){ e.preventDefault(); selectEco(); } }, true);
 
   var SELFSCORE=[
