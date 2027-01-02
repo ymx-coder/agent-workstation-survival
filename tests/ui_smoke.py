@@ -1,6 +1,6 @@
 from pathlib import Path
-from playwright.sync_api import sync_playwright
-import os, re, subprocess
+from playwright.sync_api import Error, sync_playwright
+import os, re, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
 HTML=Path(os.environ.get('APP_HTML',ROOT/'index.html')).resolve()
 def syntax_check():
@@ -9,10 +9,25 @@ def syntax_check():
         # Exclude non-JavaScript script payloads.
         if not script.strip(): continue
         subprocess.run(['node','--check','-'],input=script.encode('utf8'),check=True,capture_output=True)
+def launch_browser(chromium):
+    options = dict(headless=True, args=['--mute-audio', '--disable-background-networking',
+                                       '--disable-sync', '--no-first-run'])
+    executable = os.environ.get('CHROMIUM_PATH')
+    if executable:
+        return chromium.launch(executable_path=executable, **options)
+    try:
+        return chromium.launch(**options)
+    except Error as exc:
+        # Preserve existing Windows setups with system Chrome but no downloaded
+        # Playwright browser. Do not hide other genuine browser-launch failures.
+        if sys.platform != 'win32' or "Executable doesn't exist at" not in str(exc):
+            raise
+        return chromium.launch(channel='chrome', **options)
+
 def main():
     syntax_check()
     with sync_playwright() as p:
-        browser=p.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH",r"C:\Program Files\Google\Chrome\Application\chrome.exe"),headless=True,args=['--mute-audio','--disable-background-networking','--disable-sync','--no-first-run'])
+        browser=launch_browser(p.chromium)
         ctx=browser.new_context(viewport={'width':1280,'height':900},offline=True)
         ctx.route("http**://**/*",lambda r:r.abort())
         ctx.add_init_script("HTMLMediaElement.prototype.play = function(){ return Promise.resolve(); }; window.AudioContext = undefined; window.webkitAudioContext = undefined;")
