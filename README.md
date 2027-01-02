@@ -156,14 +156,16 @@ Agent工位生存记是一款单文件 H5 小游戏，用经营农场的方式�
 
 ### 本机交互回归
 
-自动化回归脚本位于 [tests/ui_smoke.py](tests/ui_smoke.py)。运行游戏本身不需要安装测试依赖；开发者在修改普通界面后可使用 Python、Node.js、Playwright 和本机 Chrome 做回归：
+自动化回归脚本位于 [tests/ui_smoke.py](tests/ui_smoke.py)。运行游戏本身不需要安装测试依赖；开发者在修改普通界面后可使用 Python、Node.js 和 Playwright 做回归：
 
 ```powershell
 python -m pip install playwright
+python -m playwright install chromium
+python -m unittest discover -s tests -p 'test_*.py'
 python tests/ui_smoke.py
 ```
 
-默认使用 Windows 的标准 Chrome 安装路径；其他本机 Chromium 浏览器可通过环境变量 `CHROMIUM_PATH` 指定可执行文件。脚本使用独立临时浏览器上下文、离线模式和静音，不访问线上服务或复用日常浏览器账号与存档。测试覆盖多个模拟视口、键盘/鼠标交互、弹窗焦点、教程高亮和旋转；结束时打印 PASS 数与页面错误。它不等同于真机矩阵、模型评测或核心玩法全量验证。
+默认启动 Playwright 安装的 Chromium（Windows、Linux、macOS 通用）；未安装该浏览器的 Windows 环境会尝试使用系统 Chrome。也可通过环境变量 `CHROMIUM_PATH` 显式指定本机 Chromium 可执行文件，该设置优先。脚本使用独立临时浏览器上下文、离线模式和静音，不访问线上服务或复用日常浏览器账号与存档。测试覆盖多个模拟视口、键盘/鼠标交互、弹窗焦点、教程高亮和旋转；结束时打印 PASS 数与页面错误。它不等同于真机矩阵、模型评测或核心玩法全量验证。
 
 ## 八、安全、合规与开源说明
 
